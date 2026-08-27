@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$TIP — Приложение и чаевые</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0a0a0a; color: #fff; }
+        .floating-icons { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .floating-icons span { position: absolute; display: block; font-size: 3rem; animation: float 20s linear infinite; opacity: 0.08; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); } 100% { transform: translateY(-10vh) rotate(720deg); } }
+        .floating-icons span:nth-child(1) { left: 10%; animation-duration: 18s; }
+        .floating-icons span:nth-child(2) { left: 30%; animation-duration: 22s; font-size: 5rem; }
+        .floating-icons span:nth-child(3) { left: 60%; animation-duration: 14s; }
+        .floating-icons span:nth-child(4) { left: 80%; animation-duration: 20s; font-size: 6rem; }
+        .floating-icons span:nth-child(5) { left: 95%; animation-duration: 16s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #222; margin-bottom: 40px; flex-wrap: wrap; gap: 15px; }
+        .logo { font-size: 2rem; font-weight: 800; color: #ffcc00; }
+        .nav-links { display: flex; gap: 25px; flex-wrap: wrap; }
+        .nav-links a { color: #aaa; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: #ffcc00; }
+        .nav-links a.active { color: #fff; border-bottom: 2px solid #ffcc00; padding-bottom: 5px; }
+        h1 { font-size: 2.5rem; color: #ffcc00; margin-bottom: 10px; }
+        .subtitle { color: #aaa; font-size: 1.1rem; margin-bottom: 30px; }
+        .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0; }
+        .app-card { background: #1a1a1a; padding: 30px; border-radius: 20px; border: 1px solid #333; text-align: center; }
+        .app-card .qr { width: 200px; height: 200px; background: #222; margin: 20px auto; display: flex; align-items: center; justify-content: center; border-radius: 20px; border: 2px solid #ffcc00; }
+        .app-card .qr span { font-size: 5rem; }
+        .app-card h3 { color: #ffcc00; margin-bottom: 15px; }
+        .app-card p { color: #aaa; line-height: 1.6; }
+        .app-card .btn { display: inline-block; padding: 12px 30px; background: #ffcc00; color: #000; font-weight: bold; border-radius: 50px; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; margin-top: 15px; }
+        .app-card .btn:hover { transform: scale(1.05); background: #e6b800; }
+        .app-card .btn-outline { background: transparent; border: 2px solid #ffcc00; color: #ffcc00; }
+        .app-card .btn-outline:hover { background: #ffcc00; color: #000; }
+        .steps { background: #1a1a1a; padding: 30px; border-radius: 20px; border: 1px solid #333; margin: 30px 0; }
+        .steps h3 { color: #ffcc00; margin-bottom: 20px; }
+        .step { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid #222; }
+        .step .num { background: #ffcc00; color: #000; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .step p { color: #ddd; }
+        .footer { text-align: center; padding: 40px 0; border-top: 1px solid #222; margin-top: 40px; color: #555; }
+        .footer a { color: #888; text-decoration: none; margin: 0 10px; }
+        .footer a:hover { color: #ffcc00; }
+        @media (max-width: 768px) { .app-grid { grid-template-columns: 1fr; } .nav-links { gap: 15px; } }
+    </style>
+</head>
+<body>
+    <div class="floating-icons">
+        <span>📱</span>
+        <span>💳</span>
+        <span>🔗</span>
+        <span>⭐</span>
+        <span>💎</span>
+    </div>
+    <div class="container">
+        <nav>
+            <div class="logo">$TIP</div>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="finance.html">Финансы</a>
+                <a href="app.html" class="active">Приложение</a>
+                <a href="https://opensea.io/token/solana/83XK5SZ8R6hKUyvdLTxQGG6X6tuDAWYoE2KZTxiiPSCP" target="_blank">OpenSea</a>
+            </div>
+        </nav>
+
+        <h1>📱 Приложение и чаевые</h1>
+        <p class="subtitle">Отправляйте и получайте чаевые через QR-код. Мгновенно и без комиссий.</p>
+
+        <div class="app-grid">
+            <div class="app-card">
+                <h3>📤 Отправить чаевые</h3>
+                <div class="qr"><span>📱</span></div>
+                <p>Отсканируйте QR-код получателя, чтобы отправить $TIP.</p>
+                <button class="btn" onclick="alert('Подключение к кошельку... Отправка чаевых через QR-код.')">📷 Сканировать QR</button>
+                <button class="btn btn-outline" onclick="alert('Генерация вашего QR-кода для получения чаевых...')">🔗 Показать мой QR</button>
+            </div>
+            <div class="app-card">
+                <h3>💰 Кошелёк</h3>
+                <p style="font-size: 2rem; margin: 15px 0;">$TIP</p>
+                <p style="color: #ffcc00; font-size: 1.5rem;">0.00</p>
+                <p style="color: #888;">~ $0.00 USD</p>
+                <button class="btn" onclick="alert('Подключение кошелька Phantom/Solflare...')">🔌 Подключить кошелёк</button>
+                <button class="btn btn-outline" onclick="alert('История транзакций будет загружена...')">📜 История</button>
+            </div>
+        </div>
+
+        <div class="steps">
+            <h3>🚀 Как работают чаевые через QR</h3>
+            <div class="step"><span class="num">1</span><p>Подключите свой кошелёк (Phantom, Solflare или другой).</p></div>
+            <div class="step"><span class="num">2</span><p>Отсканируйте QR-код получателя (водитель, официант, гид).</p></div>
+            <div class="step"><span class="num">3</span><p>Введите сумму в $TIP и подтвердите.</p></div>
+            <div class="step"><span class="num">4</span><p>Чаевые мгновенно зачисляются на кошелёк получателя.</p></div>
+        </div>
+
+        <div class="footer">
+            <a href="https://goldtaxi.github.io/taxi/">$TAXI</a>
+            <a href="https://goldtaxi.github.io/uber/">$UBER</a>
+            <a href="https://goldtaxi.github.io/dhl/">$DHL</a>
+            <a href="https://goldtaxi.github.io/didi/">$DIDI</a>
+            <a href="https://goldtaxi.github.io/grab/">$GRAB</a>
+            <br><br>© 2026 TAXI Ecosystem. Все права защищены.
+        </div>
+    </div>
+</body>
+</html>
