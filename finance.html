@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$TIP — Финансы и торговля</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0a0a0a; color: #fff; }
+        .floating-icons { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .floating-icons span { position: absolute; display: block; font-size: 3rem; animation: float 20s linear infinite; opacity: 0.08; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); } 100% { transform: translateY(-10vh) rotate(720deg); } }
+        .floating-icons span:nth-child(1) { left: 5%; animation-duration: 18s; }
+        .floating-icons span:nth-child(2) { left: 25%; animation-duration: 22s; font-size: 5rem; }
+        .floating-icons span:nth-child(3) { left: 50%; animation-duration: 14s; }
+        .floating-icons span:nth-child(4) { left: 70%; animation-duration: 20s; font-size: 6rem; }
+        .floating-icons span:nth-child(5) { left: 90%; animation-duration: 16s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #222; margin-bottom: 40px; flex-wrap: wrap; gap: 15px; }
+        .logo { font-size: 2rem; font-weight: 800; color: #ffcc00; }
+        .nav-links { display: flex; gap: 25px; flex-wrap: wrap; }
+        .nav-links a { color: #aaa; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: #ffcc00; }
+        .nav-links a.active { color: #fff; border-bottom: 2px solid #ffcc00; padding-bottom: 5px; }
+        h1 { font-size: 2.5rem; color: #ffcc00; margin-bottom: 10px; }
+        .subtitle { color: #aaa; font-size: 1.1rem; margin-bottom: 30px; }
+        .trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0; }
+        .trade-card { background: #1a1a1a; padding: 30px; border-radius: 20px; border: 1px solid #333; }
+        .trade-card h3 { color: #ffcc00; margin-bottom: 15px; }
+        .trade-card .price-big { font-size: 3rem; font-weight: bold; color: #fff; }
+        .trade-card .change { color: #00cc66; font-size: 1.2rem; }
+        .trade-card .info { color: #888; margin: 10px 0; line-height: 1.8; }
+        .btn { display: inline-block; padding: 12px 30px; background: #ffcc00; color: #000; font-weight: bold; border-radius: 50px; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; }
+        .btn:hover { transform: scale(1.05); background: #e6b800; }
+        .btn-outline { background: transparent; border: 2px solid #ffcc00; color: #ffcc00; }
+        .btn-outline:hover { background: #ffcc00; color: #000; }
+        .market-depth { background: #1a1a1a; padding: 30px; border-radius: 20px; border: 1px solid #333; margin: 30px 0; }
+        .market-depth h3 { color: #ffcc00; margin-bottom: 20px; }
+        .depth-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #222; }
+        .depth-row .price { color: #00cc66; }
+        .footer { text-align: center; padding: 40px 0; border-top: 1px solid #222; margin-top: 40px; color: #555; }
+        .footer a { color: #888; text-decoration: none; margin: 0 10px; }
+        .footer a:hover { color: #ffcc00; }
+        @media (max-width: 768px) { .trade-grid { grid-template-columns: 1fr; } .nav-links { gap: 15px; } }
+    </style>
+</head>
+<body>
+    <div class="floating-icons">
+        <span>📈</span>
+        <span>💹</span>
+        <span>💰</span>
+        <span>🔗</span>
+        <span>⭐</span>
+    </div>
+    <div class="container">
+        <nav>
+            <div class="logo">$TIP</div>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="finance.html" class="active">Финансы</a>
+                <a href="app.html">Приложение</a>
+                <a href="https://opensea.io/token/solana/83XK5SZ8R6hKUyvdLTxQGG6X6tuDAWYoE2KZTxiiPSCP" target="_blank">OpenSea</a>
+            </div>
+        </nav>
+
+        <h1>📊 Финансы и торговля</h1>
+        <p class="subtitle">Актуальные рыночные данные $TIP и возможности для использования.</p>
+
+        <div class="trade-grid">
+            <div class="trade-card">
+                <h3>💰 Текущая цена</h3>
+                <div class="price-big">$0.00001003</div>
+                <div class="change">▲ 0.00% за 24ч</div>
+                <div class="info">
+                    <p><strong>Рыночная капа (FDV):</strong> $90 млрд</p>
+                    <p><strong>Полная разводка:</strong> $90 млрд</p>
+                    <p><strong>Объём 24ч:</strong> $0.00</p>
+                    <p><strong>Холдеров:</strong> 5</p>
+                </div>
+                <a href="https://opensea.io/token/solana/83XK5SZ8R6hKUyvdLTxQGG6X6tuDAWYoE2KZTxiiPSCP" target="_blank" class="btn">🔗 Торговать на OpenSea</a>
+            </div>
+            <div class="trade-card">
+                <h3>⚡ Ускорение за $TIP</h3>
+                <div class="info">
+                    <p><strong>Ускорение такси</strong> — 100 $TIP (машина за 3-5 мин)</p>
+                    <p><strong>Ускорение доставки</strong> — 200 $TIP (на 15 мин быстрее)</p>
+                    <p><strong>Ранний заезд в отель</strong> — 500 $TIP (на 2 ч раньше)</p>
+                    <p><strong>VIP-гид</strong> — 1,000 $TIP (индивидуальный тур)</p>
+                </div>
+                <div style="margin-top: 20px;">
+                    <a href="app.html" class="btn btn-outline">📱 Использовать в приложении</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="market-depth">
+            <h3>📊 Курсы обмена в экосистеме</h3>
+            <div class="depth-row"><span>$TAXI → $TIP</span><span class="price">1 : 10</span></div>
+            <div class="depth-row"><span>$TIP → $UBER</span><span class="price">10 : 1</span></div>
+            <div class="depth-row"><span>$TIP → $DHL</span><span class="price">10 : 1</span></div>
+            <div class="depth-row"><span>$TIP → $SOL</span><span class="price">~10,000,000 : 1</span></div>
+        </div>
+
+        <div class="footer">
+            <a href="https://goldtaxi.github.io/taxi/">$TAXI</a>
+            <a href="https://goldtaxi.github.io/uber/">$UBER</a>
+            <a href="https://goldtaxi.github.io/dhl/">$DHL</a>
+            <a href="https://goldtaxi.github.io/didi/">$DIDI</a>
+            <a href="https://goldtaxi.github.io/grab/">$GRAB</a>
+            <br><br>© 2026 TAXI Ecosystem. Все права защищены.
+        </div>
+    </div>
+</body>
+</html>
